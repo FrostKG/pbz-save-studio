@@ -1,6 +1,6 @@
 # PBZ Save Studio
 
-[English](README.md) | **한국어**
+[English](README.md) | **한국어** | [日本語](README.ja.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md)
 
 ### 지금 하던 진행 그대로, 바로 다음 회차로.
 
@@ -80,7 +80,7 @@ cargo test --workspace
 cargo test -p pbz-core --release --test real_game -- --ignored --nocapture
 ```
 
-게임이 업데이트되면 `installed_game_is_the_tested_version` 테스트가 일부러 실패합니다. 새 버전에서 에디터를 확인한 뒤 `crates/pbz-core/src/version.rs`와 두 README를 고치세요.
+게임이 업데이트되면 `installed_game_is_the_tested_version` 테스트가 일부러 실패합니다. 새 버전에서 에디터를 확인한 뒤 `crates/pbz-core/src/version.rs`와 언어별 README를 고치세요.
 
 게임을 찾지 못하면 `PBZ_GAME`에 게임 폴더를 지정하세요. 일반 브라우저에서 화면을 고칠 때는 저장소 최상위에서 `cargo run -p pbz-core --features dev --example bridge -- serve <데이터 폴더>`를 띄우고 `app`에서 `npm run dev`를 실행합니다. 이 서버는 실제 세이브에도 쓸 수 있으므로 작업이 끝나면 끄세요.
 

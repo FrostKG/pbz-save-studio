@@ -1,6 +1,6 @@
 # PBZ Save Studio
 
-**English** | [한국어](README.ko.md)
+**English** | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md)
 
 ### New Game Plus, right where you are.
 
@@ -80,7 +80,7 @@ These tests use made-up data. To also check against your installed game (read-on
 cargo test -p pbz-core --release --test real_game -- --ignored --nocapture
 ```
 
-After a game update, `installed_game_is_the_tested_version` fails on purpose. Check the editor against the new build, then update `crates/pbz-core/src/version.rs` and both readmes.
+After a game update, `installed_game_is_the_tested_version` fails on purpose. Check the editor against the new build, then update `crates/pbz-core/src/version.rs` and the readme in each language.
 
 Set `PBZ_GAME` to the game folder if it is not found. To work on the interface in a normal browser, run `cargo run -p pbz-core --features dev --example bridge -- serve <data folder>` in the repository root and `npm run dev` in `app`. The bridge can write to real saves, so stop it when you are done.
 
