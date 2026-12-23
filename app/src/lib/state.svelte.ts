@@ -1,5 +1,5 @@
 import { call } from "./api";
-import { dictionaries, type Key } from "./i18n";
+import { dictionaries, translation, type Key } from "./i18n";
 import type { Op, SaveView, SlotInfo, SlotView, Status } from "./types";
 
 export const app = $state({
@@ -14,9 +14,9 @@ export const app = $state({
   broken: null as string | null,
 });
 
-/** The one language setting. Item names use it as is; app text exists in Korean and English. */
+/** The one language setting. Item names use it as is; app text falls back to English. */
 export const language = () => app.status?.language || navigator.language;
-const text = () => dictionaries[language().toLowerCase().startsWith("ko") ? "ko" : "en"];
+const text = () => dictionaries[translation(language())];
 
 export function t(key: Key, vars: Record<string, string | number> = {}): string {
   return Object.entries(vars).reduce((s, [k, v]) => s.replace(`{${k}}`, String(v)), text()[key]);

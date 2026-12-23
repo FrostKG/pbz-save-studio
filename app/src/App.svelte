@@ -6,6 +6,7 @@
   import { call, pickFolder, pickSave } from "./lib/api";
   import Backups from "./lib/Backups.svelte";
   import Changes from "./lib/Changes.svelte";
+  import { dictionaries, translation } from "./lib/i18n";
   import { forgetIcons } from "./lib/icons.svelte";
   import Licenses from "./lib/Licenses.svelte";
   import { ms } from "./lib/motion";
@@ -38,10 +39,10 @@
     const off = getCurrentWindow().onCloseRequested(async (e) => { if (app.save?.dirty && !(await confirm(t("discardClose")))) e.preventDefault(); });
     return () => void off.then((stop) => stop());
   });
-  $effect(() => { document.documentElement.lang = language(); });
   // Without a readable game there are no item names, but app text can still be switched.
-  const choices = $derived(app.status?.languages.length ? app.status.languages : ["ko", "en-us"]);
-  const current = $derived(choices.includes(language()) ? language() : language().startsWith("ko") ? "ko" : "en-us");
+  const choices = $derived(app.status?.languages.length ? app.status.languages : Object.keys(dictionaries));
+  const current = $derived(choices.includes(language()) ? language() : translation(language()));
+  $effect(() => { document.documentElement.lang = current; });
   const setLanguage = (value: string) => run(async () => { app.status = await call<Status>("set_language", { value }); if (app.save) await show(app.save); });
   const chooseGame = async () => { const path = await pickFolder(); if (path) await run(async () => { app.status = await call<Status>("set_game", { path }); forgetIcons(); }); };
   const openOther = async () => { const path = await pickSave(); if (path) await openSave(path); };

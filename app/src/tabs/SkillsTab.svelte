@@ -48,6 +48,7 @@
   .path [aria-pressed="true"] { color: var(--on-cut); }
   .path [aria-pressed="true"]::before { background: var(--cut); }
   .path [aria-pressed="true"] span::before { background: var(--cut); border-color: var(--cut); }
-  .final { display: flex; align-items: center; gap: 14px; }
-  .final input[type="range"] { flex: 1; min-width: 80px; }
+  .final { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; white-space: nowrap; }
+  .final .tag { order: 1; }
+  .final input[type="range"] { flex: 1; min-width: 60px; }
 </style>

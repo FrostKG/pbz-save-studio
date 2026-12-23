@@ -15,11 +15,16 @@
   --slant: -18deg;
   --quick: 140ms cubic-bezier(.2, .8, .2, 1);
   --settle: 320ms cubic-bezier(.2, .9, .2, 1);
-  --num: "Sofia Sans Extra Condensed Variable", "IBM Plex Sans KR", sans-serif;
-  font: 400 14px/1.5 "IBM Plex Sans KR", "Malgun Gothic", "Yu Gothic UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --text: "IBM Plex Sans KR", "Malgun Gothic", "Yu Gothic UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --num: "Sofia Sans Extra Condensed Variable", var(--text);
+  font: 400 14px/1.5 var(--text);
   color: var(--ink);
   background: var(--ground);
 }
+/* The Korean font holds only some Chinese characters; mixing it in would make text look patchy. */
+:root:lang(ja) { --text: "Yu Gothic UI", "Meiryo UI", "Noto Sans CJK JP", system-ui, sans-serif; word-break: auto-phrase; }
+:root:lang(zh-hans) { --text: "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif; }
+:root:lang(zh-hant) { --text: "Microsoft JhengHei UI", "Noto Sans CJK TC", system-ui, sans-serif; }
 * { box-sizing: border-box; }
 html, body, #app { height: 100%; margin: 0; overflow: hidden; }
 h1, h2, h3, p { margin: 0; }

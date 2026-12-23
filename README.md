@@ -36,7 +36,7 @@ A desktop save editor for **Phantom Blade Zero** (Steam, Windows). This is an un
 - Applies the same edits to several slots at once
 - Copies chosen parts from another slot or save file (experimental)
 - Undo and redo, automatic backups and restore
-- Item names and pictures are read from your own game, in every language it ships with. App text is available in Korean and English.
+- Item names and pictures are read from your own game, in every language it ships with. App text is available in Korean, English, Japanese, and Simplified and Traditional Chinese; other languages show it in English.
 
 Quests, maps and boss records cannot be edited.
 
