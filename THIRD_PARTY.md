@@ -1,5 +1,13 @@
 # Third-party components
 
+## Save format
+
+The save container layout, the way the key is found in `PBZ.exe`, and saving with uncompressed Oodle blocks were published earlier by these projects. `save.rs` and `oodle.rs` in `crates/pbz-core` follow their findings.
+
+- PBZ-Editor: https://github.com/qry6868/PBZ-Editor (MIT, notice below)
+- pbzero: https://github.com/idedit/pbzero
+- pbz-save-editing-guide: https://github.com/Duucking/pbz-save-editing-guide (MIT)
+
 ## PBZ-Editor
 
 Source: https://github.com/qry6868/PBZ-Editor
