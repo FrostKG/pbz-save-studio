@@ -1,0 +1,14 @@
+[package]
+name = "pbz-save-studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+pbz-core = { path = "../../crates/pbz-core" }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"

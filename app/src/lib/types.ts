@@ -1,0 +1,12 @@
+export type Kind = "weapon" | "phantom" | "accessory" | "medicine";
+export type SlotInfo = { index: number; name: string; cycle: number; time: string; play_seconds: number; difficulty: number; finished: boolean; changed: boolean; current: boolean };
+export type SaveView = { path: string; slots: SlotInfo[]; dirty: boolean; undo: boolean; redo: boolean };
+export type Status = { backups: string; game: string | null; languages: string[]; language: string; warning: string | null; version: { tested: string; installed: string | null; matches: boolean } | null; saves: string[]; save: SaveView | null };
+export type Gear = { id: string; name: string | null; description: string; owned: boolean; level: number; rank: number; cap: number; max: number; this_cycle: boolean; equipped: boolean; scene: boolean; tempered: boolean | null };
+export type Goods = { id: string; name: string | null; description: string; group: "stone" | "material" | "flower" | "text" | "story"; amount: number; editable: boolean };
+export type Flower = { id: string; name: string | null; complete: boolean; petals: { id: string; name: string | null; owned: boolean }[] };
+export type Ability = { node: string; value: number; cap: number; max: number };
+export type SlotView = { cycle: number; dust: number; days: number | null; gear: Record<Kind, Gear[]>; goods: Goods[]; flowers: Flower[]; abilities: Ability[] };
+export type Change = { section: string; id: string; name: string | null; action: "added" | "removed" | "changed"; fields: { name: string; before: unknown; after: unknown }[] };
+export type SlotChanges = { slot: string; changes: Change[] };
+export type Op = { type: string; [key: string]: unknown };

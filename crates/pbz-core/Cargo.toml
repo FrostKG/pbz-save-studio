@@ -1,0 +1,35 @@
+[package]
+name = "pbz-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+# Test fixtures and a local bridge for working on the UI without the game.
+dev = []
+
+[[example]]
+name = "bridge"
+required-features = ["dev"]
+
+[dependencies]
+aes = "0.8"
+aes-gcm = "0.10"
+anyhow = "1"
+memchr = "2"
+memmap2 = "0.9"
+oozextract = "0.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+sha1 = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+texture2ddecoder = "0.1.2"
+png = "0.18.1"
+base64 = "0.23.1"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
+
+[dev-dependencies]
+tempfile = "3"
